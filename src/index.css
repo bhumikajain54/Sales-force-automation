@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-zinc-250: #dadade;
+  --color-zinc-750: #303036;
+  --color-zinc-850: #1f1f23;
+  --color-slate-850: #172033;
+  --color-slate-150: #eaedf2;
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-200: #c7d2fe;
+  --color-brand-300: #a5b4fc;
+  --color-brand-400: #818cf8;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+  --color-brand-800: #3730a3;
+  --color-brand-900: #312e81;
+  --color-brand-950: #1e1b4b;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 font-sans antialiased transition-colors duration-200;
+  }
+  
+  /* Dark mode baseline overrides */
+  .dark body {
+    @apply bg-zinc-950 text-zinc-100;
+  }
+}
+
+::selection {
+  background-color: #6366f1;
+  color: #ffffff;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full hover:bg-slate-400 transition-colors;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-zinc-800 rounded-full hover:bg-zinc-700;
+}
+
+/* Hide scrollbar utility */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Premium Card Glassmorphism & Shadow Utilities */
+.premium-card {
+  @apply bg-white border border-slate-100 shadow-sm rounded-xl transition-all duration-300 hover:shadow-md hover:border-slate-200/80;
+}
+
+.dark .premium-card {
+  @apply bg-zinc-900 border-zinc-800/80 shadow-none rounded-xl hover:border-zinc-800 hover:bg-zinc-900/90;
+}
+
+.glass-panel {
+  @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-lg rounded-xl;
+}
+
+.dark .glass-panel {
+  @apply bg-zinc-900/70 backdrop-blur-md border border-zinc-800/30 shadow-none rounded-xl;
+}
+
+/* Leaflet Map overrides for premium design integration */
+.leaflet-container {
+  font-family: inherit !important;
+  background-color: #f8fafc !important;
+}
+
+.dark .leaflet-container {
+  background-color: #09090b !important;
+}
+
+/* Dark mode tiles adjustment to fit the UI */
+.dark .leaflet-tile {
+  filter: brightness(0.6) invert(1) contrast(3) hue-rotate(200deg) saturate(0.3) !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background-color: white !important;
+  color: #1e293b !important;
+  border: 1px solid #f1f5f9 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.dark .leaflet-popup-content-wrapper {
+  background-color: #18181b !important;
+  color: #f4f4f5 !important;
+  border: 1px solid #27272a !important;
+}
+
+.leaflet-popup-tip {
+  background-color: white !important;
+}
+
+.dark .leaflet-popup-tip {
+  background-color: #18181b !important;
+}
+
+/* Custom animated marker styling */
+.gps-pulse-marker {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+}
+
+.gps-pulse-ring {
+  border: 3px solid currentColor;
+  -webkit-border-radius: 30px;
+  border-radius: 30px;
+  height: 30px;
+  width: 30px;
+  position: absolute;
+  left: -8px;
+  top: -8px;
+  -webkit-animation: gps-pulse 2s ease-out;
+  animation: gps-pulse 2s ease-out;
+  -webkit-animation-iteration-count: infinite;
+  animation-iteration-count: infinite;
+  opacity: 0;
+}
+
+@-webkit-keyframes gps-pulse {
+  0% {
+    -webkit-transform: scale(0.1, 0.1);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    -webkit-transform: scale(1.2, 1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes gps-pulse {
+  0% {
+    transform: scale(0.1, 0.1);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.2, 1.2);
+    opacity: 0;
+  }
+}
+
+/* Kanban column min-height */
+.kanban-column {
+  min-height: calc(100vh - 280px);
+}
